@@ -56,4 +56,8 @@ La documentación detallada y las evidencias se presentan en el informe del parc
 
 ## Integrantes
 
-Daniel David Durango Durango · Max Daniel Pérez Quintero · Brayan Medrano Ortega.
+- Max Daniel Pérez Quintero
+- Bryan Medrano Ortega
+- Daniel David Durango Durango
+
+**Docente:** Diego José Luis Botía Valderrama.

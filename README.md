@@ -2,6 +2,14 @@
 
 Parcial práctico #3 de Arquitectura de Software — Universidad de Antioquia.
 
+## Integrantes
+
+- Max Daniel Pérez Quintero
+- Bryan Medrano Ortega
+- Daniel David Durango Durango
+
+**Docente:** Diego José Luis Botía Valderrama.
+
 Servicio GraphQL para registrar productos y consultar inventarios por sede, con paginación, caché y frontend.
 
 ## Tecnologías
@@ -53,11 +61,3 @@ Grafana utiliza las credenciales definidas en `.env`.
 [Ejemplos GraphQL](docs/operaciones.graphql) · [Modelo relacional](docs/modelo-relacional.mmd) · [Diagrama de componentes](docs/componentes.mmd)
 
 La documentación detallada y las evidencias se presentan en el informe del parcial.
-
-## Integrantes
-
-- Max Daniel Pérez Quintero
-- Bryan Medrano Ortega
-- Daniel David Durango Durango
-
-**Docente:** Diego José Luis Botía Valderrama.

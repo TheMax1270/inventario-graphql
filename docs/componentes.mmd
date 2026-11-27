@@ -1,8 +1,11 @@
 flowchart LR
+    Frontend[Frontend: selectores de sedes y formulario] --> Proxy[Proxy Node local]
+    Proxy -->|GraphQL JSON| Controller
     Cliente[GraphiQL / cliente HTTP] -->|POST /graphql| Controller[InventarioController]
     Controller --> Servicio[InventarioService: validacion y registro transaccional]
     Servicio --> Consulta[InventarioConsultaService: lectura paginada cacheable]
     Servicio --> Repositorios[Repositorios Spring Data JPA]
+    Servicio -->|almacenes: lectura paginada por idSede| Repositorios
     Consulta --> Repositorios
     Repositorios -->|Hibernate / JDBC| MySQL[(MySQL 8.4)]
     Consulta <-->|DTO Serializable / TTL 5 minutos| Redis[(Redis 7.4)]

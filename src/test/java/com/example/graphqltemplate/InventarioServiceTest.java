@@ -16,6 +16,27 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class InventarioServiceTest {
+ @Test void listaAlmacenesConPaginacionYOrdenEstable() {
+  var a=new Almacen();a.setIdSede(7L);a.setNombre("Sede 7");a.setDireccion("Direccion 7");
+  var pageable=PageRequest.of(1,2,Sort.by("idSede").ascending());
+  when(almacenes.findAll(pageable)).thenReturn(new PageImpl<>(List.of(a),pageable,3));
+  var result=service.listarAlmacenes(1,2);
+  assertEquals(1,result.pagina());assertEquals(2,result.tamanio());assertEquals(3,result.totalElementos());assertEquals(2,result.totalPaginas());
+  assertEquals(new AlmacenDto(7L,"Sede 7","Direccion 7"),result.contenido().getFirst());
+  verify(almacenes).findAll(pageable);verifyNoInteractions(productos,inventarios);
+ }
+ @Test void listaAlmacenesVacios() {
+  var p=PageRequest.of(0,10,Sort.by("idSede").ascending());
+  when(almacenes.findAll(p)).thenReturn(Page.empty(p));
+  var result=service.listarAlmacenes(0,10);assertTrue(result.contenido().isEmpty());assertEquals(0,result.totalElementos());
+ }
+ @Test void rechazaPaginaInvalidaDeAlmacenes() {
+  assertThrows(ValidacionException.class,()->service.listarAlmacenes(-1,10));verifyNoInteractions(almacenes);
+ }
+ @Test void rechazaTamanioInvalidoDeAlmacenes() {
+  assertThrows(ValidacionException.class,()->service.listarAlmacenes(0,0));
+  assertThrows(ValidacionException.class,()->service.listarAlmacenes(0,101));verifyNoInteractions(almacenes);
+ }
  @Mock ProductoRepository productos; @Mock AlmacenRepository almacenes;
  @Mock InventarioRepository inventarios; @Mock ApplicationEventPublisher events;
  InventarioService service; InventarioConsultaService consultas;

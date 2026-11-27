@@ -14,6 +14,14 @@ public class InventarioService {
  private final InventarioRepository inventarios;
  private final InventarioConsultaService consultas;
  private final ApplicationEventPublisher events;
+ @Transactional(readOnly=true)
+ public AlmacenPagina listarAlmacenes(int page,int size) {
+  InventarioValidator.paginacion(page,size);
+  var resultado=almacenes.findAll(org.springframework.data.domain.PageRequest.of(page,size,org.springframework.data.domain.Sort.by("idSede").ascending()));
+  return new AlmacenPagina(resultado.getContent().stream()
+    .map(a->new AlmacenDto(a.getIdSede(),a.getNombre(),a.getDireccion())).toList(),
+    resultado.getNumber(),resultado.getSize(),resultado.getTotalElements(),resultado.getTotalPages());
+ }
  public InventarioPagina consultar(Long idSede,int page,int size) {
   InventarioValidator.pagina(idSede,page,size);
   return consultas.consultar(idSede,page,size);

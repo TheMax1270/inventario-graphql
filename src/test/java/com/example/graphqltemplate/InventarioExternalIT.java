@@ -21,6 +21,12 @@ import static org.junit.jupiter.api.Assertions.*;
 // Solo mvn -Pintegration verify; requiere MySQL y Redis reales y una BD exclusiva de pruebas.
 @SpringBootTest
 class InventarioExternalIT {
+ @Test void almacenesPaginadosIncluyenNuevaSedeYReutilizanExistente() {
+  registrar(sede);registrar(sede);registrar(sede+1);
+  var first=service.listarAlmacenes(0,1);var second=service.listarAlmacenes(1,1);
+  assertEquals(2,first.totalElementos());assertEquals(2,first.totalPaginas());
+  assertEquals(sede,first.contenido().getFirst().idSede());assertEquals(sede+1,second.contenido().getFirst().idSede());
+ }
  @Autowired InventarioService service;
  @Autowired InventarioRepository inventarios;
  @Autowired ProductoRepository productos;

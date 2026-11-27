@@ -75,6 +75,21 @@ MySQL y Redis deben estar disponibles en las direcciones exportadas. Compose no 
 
 ## Operaciones GraphQL
 
+### Selección de almacenes
+
+Se añade `almacenes(page: Int = 0, size: Int = 10): AlmacenPagina!`, con ID, nombre, dirección y metadatos de paginación. Usa el repositorio de almacenes existente, DTO y orden ascendente por `idSede`; admite tamaños de 1 a 100. No modifica `inventarioPorSede` ni `registrarProductoInventario`.
+
+```graphql
+query Sedes($page: Int = 0, $size: Int = 10) {
+  almacenes(page: $page, size: $size) {
+    contenido { idSede nombre direccion }
+    pagina tamanio totalElementos totalPaginas
+  }
+}
+```
+
+En http://localhost:4173 se puede seleccionar una sede por ID y nombre. El registro distingue sede existente (datos autocompletados y de solo lectura) de sede nueva (datos editables). El catálogo se pagina con **Cargar más sedes** y se refresca después de registrar. Se conserva la consulta manual por ID y se corrigió la codificación UTF-8 de la paginación. Detalles en `frontend/README.md`.
+
 GraphiQL: http://localhost:28080/graphiql. HTTP POST JSON: http://localhost:28080/graphql. GraphiQL permanece habilitado para el parcial; deshabilitarlo fuera del entorno de desarrollo.
 
 Mutation completa:
@@ -173,3 +188,12 @@ Se conservaron cinco registros identificados `E4_VALIDACION` para las pruebas ma
 Scripts de validaci?n en `scripts/`, sin dependencias Python externas. El perfil de integraci?n se ejecuta en un contenedor Maven temporal, en la red del proyecto, con una base MySQL separada y una base l?gica Redis vac?a. El proceso no publica puertos ni altera registros existentes del backend. Las evidencias guardan los comandos y respuestas con secretos redactados.
 
 Comprobaci?n final: cinco servicios activos, 39/39 verificaciones funcionales y de observabilidad aprobadas. Healthcheck Redis evita AUTH cuando la contrase?a est? vac?a. La base MySQL exclusiva de integraci?n qued? sin registros y Redis DB 15 qued? vac?a; no se borraron vol?menes.
+
+
+## Verificar la seleccion de sedes
+
+Abrir http://localhost:4173 y recargar con Ctrl+F5. Elegir una sede por ID y nombre consulta su inventario. En registro, seleccionar sede existente autocompleta los tres datos en solo lectura; cambiar a sede nueva habilita sus campos. Tras registrar se refrescan catalogo e inventario. Si hay mas de 100 sedes, usar Cargar mas sedes.
+
+Pruebas de la mejora: `mvn clean verify`, `npm.cmd run check` y `npm.cmd test` desde frontend; perfil externo `mvn -Pintegration clean verify` con base/Redis de pruebas. La validacion real autorizada se reproduce con `node frontend/scripts/validate-sites.mjs`; crea una sede E4_P09 y dos productos, sin borrar registros. Logs locales ignorados en `.validation/prompt09/`. La comprobacion visual automatizada sigue limitada por indisponibilidad de acceso al navegador.
+
+Resultado Prompt 09: **41 pruebas backend y 15 frontend aprobadas**, mas 10 comprobaciones reales por el proxy. Resumen en `docs/usabilidad-validacion.json`. Solo se reconstruyo la aplicacion; MySQL, Redis, Prometheus y Grafana permanecieron sin reinicios.

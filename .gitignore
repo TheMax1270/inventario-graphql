@@ -39,3 +39,5 @@ credentials*.yaml
 *.p12
 *.pfx
 *.jks
+
+.validation/

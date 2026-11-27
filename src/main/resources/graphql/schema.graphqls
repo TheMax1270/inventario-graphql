@@ -5,8 +5,12 @@ type Producto { id: ID!, nombre: String!, descripcion: String!, precioUnitario: 
 type Almacen { idSede: ID!, nombre: String!, direccion: String! }
 type Inventario { id: ID!, producto: Producto!, almacen: Almacen!, cantidad: Int! }
 type InventarioPagina { contenido: [Inventario!]!, pagina: Int!, tamanio: Int!, totalElementos: Long!, totalPaginas: Int! }
+type AlmacenPagina { contenido: [Almacen!]!, pagina: Int!, tamanio: Int!, totalElementos: Long!, totalPaginas: Int! }
 input ProductoInput { nombre: String!, descripcion: String!, precioUnitario: BigDecimal!, categoria: String! }
 input AlmacenInput { idSede: ID!, nombre: String!, direccion: String! }
 input RegistroInventarioInput { producto: ProductoInput!, almacen: AlmacenInput!, cantidadInicial: Int! }
-type Query { inventarioPorSede(idSede: ID!, page: Int = 0, size: Int = 10): InventarioPagina! }
+type Query {
+  inventarioPorSede(idSede: ID!, page: Int = 0, size: Int = 10): InventarioPagina!
+  almacenes(page: Int = 0, size: Int = 10): AlmacenPagina!
+}
 type Mutation { registrarProductoInventario(input: RegistroInventarioInput!): Inventario! }

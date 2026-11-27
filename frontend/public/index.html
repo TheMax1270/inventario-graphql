@@ -19,11 +19,14 @@
       <section id="inventario" class="inventory panel" aria-labelledby="inventory-title">
         <div class="panel-heading"><div><h2 id="inventory-title">Inventario por sede</h2><p>Consulta los productos disponibles en un almacén.</p></div></div>
         <form id="search-form" class="search-form">
+          <div class="field sites-field"><label for="search-site">Sede existente</label><select id="search-site" aria-describedby="sites-status"><option value="">Cargando sedes…</option></select></div>
           <div class="field"><label for="search-id">ID de sede</label><input id="search-id" name="idSede" type="text" inputmode="numeric" placeholder="Ingresa el ID de la sede" required autocomplete="off" aria-describedby="search-help"></div>
           <div class="field page-size"><label for="page-size">Por página</label><select id="page-size"><option value="5">5 registros</option><option value="10" selected>10 registros</option><option value="20">20 registros</option><option value="50">50 registros</option><option value="100">100 registros</option></select></div>
           <button id="search-button" type="submit" class="button primary">Consultar inventario</button>
         </form>
-        <p id="search-help" class="helper">Utiliza el identificador numérico de la sede que deseas consultar.</p>
+        <p id="search-help" class="helper">Selecciona una sede o utiliza su ID para consultar directamente.</p>
+        <div class="sites-toolbar"><span id="sites-status" role="status" aria-live="polite">Cargando sedes…</span><div><button id="refresh-sites" type="button" class="button secondary">Actualizar sedes</button><button id="more-sites" type="button" class="button secondary" hidden>Cargar más sedes</button></div></div>
+        <div id="sites-feedback" class="notice" role="status" aria-live="polite" hidden></div>
         <div id="search-feedback" class="notice" role="status" aria-live="polite" hidden></div>
         <div id="warehouse" class="warehouse" hidden></div>
         <div class="summary" aria-live="polite"><div><span class="summary-label">Registros totales</span><strong id="total-records" >—</strong></div><div><span class="summary-label">Páginas totales</span><strong id="total-pages" >—</strong></div><div><span class="summary-label">Sede consultada</span><strong id="current-site" >—</strong></div></div>
@@ -44,9 +47,11 @@
             <p id="price-help" class="helper">Valor no negativo, con hasta dos decimales.</p>
           </fieldset>
           <fieldset><legend>Datos del almacén</legend>
+            <div class="field"><label for="warehouse-mode">Modalidad</label><select id="warehouse-mode"><option value="existing">Seleccionar sede existente</option><option value="new">Registrar sede nueva</option></select></div>
+            <div id="existing-site-field" class="field"><label for="register-site">Sede existente</label><select id="register-site" required><option value="">Cargando sedes…</option></select></div>
             <div class="field-row"><div class="field"><label for="warehouse-id">ID de sede</label><input id="warehouse-id" name="idSede" type="text" inputmode="numeric" required autocomplete="off"></div><div class="field"><label for="warehouse-name">Nombre de la sede</label><input id="warehouse-name" name="nombreAlmacen" required maxlength="255" autocomplete="off"></div></div>
             <div class="field"><label for="address">Dirección</label><input id="address" name="direccion" required maxlength="255" autocomplete="off"></div>
-            <p class="helper">Si la sede ya existe, su nombre y dirección deben coincidir.</p>
+            <p id="warehouse-help" class="helper">Selecciona una sede para completar sus datos automáticamente.</p>
           </fieldset>
           <fieldset><legend>Existencias</legend><div class="field"><label for="quantity">Cantidad inicial</label><input id="quantity" name="cantidadInicial" type="number" min="0" max="2147483647" step="1" required placeholder="0"></div></fieldset>
           <div id="register-feedback" class="notice" role="status" aria-live="polite" hidden></div>

@@ -16,3 +16,10 @@ query Inventario($idSede: ID!, $page: Int = 0, $size: Int = 10) {
     pagina tamanio totalElementos totalPaginas
   }
 }
+
+query Sedes($page: Int = 0, $size: Int = 10) {
+  almacenes(page: $page, size: $size) {
+    contenido { idSede nombre direccion }
+    pagina tamanio totalElementos totalPaginas
+  }
+}

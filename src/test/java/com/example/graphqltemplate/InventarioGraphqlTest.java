@@ -17,6 +17,24 @@ import static org.mockito.Mockito.*;
 @GraphQlTest(InventarioController.class)
 @Import({GraphqlScalarConfig.class,GraphqlExceptionResolver.class})
 class InventarioGraphqlTest {
+ @Test void consultaAlmacenesConDefaults() {
+  when(service.listarAlmacenes(0,10)).thenReturn(new AlmacenPagina(List.of(new AlmacenDto(7L,"Sede 7","Direccion 7")),0,10,1,1));
+  graphql.document("{ almacenes { contenido { idSede nombre direccion } pagina tamanio totalElementos totalPaginas } }").execute()
+   .path("almacenes.contenido[0].idSede").entity(String.class).isEqualTo("7")
+   .path("almacenes.contenido[0].direccion").entity(String.class).isEqualTo("Direccion 7")
+   .path("almacenes.tamanio").entity(Integer.class).isEqualTo(10);
+ }
+ @Test void consultaSegundaPaginaDeAlmacenes() {
+  when(service.listarAlmacenes(1,2)).thenReturn(new AlmacenPagina(List.of(),1,2,2,1));
+  graphql.document("{ almacenes(page:1,size:2) { pagina tamanio contenido { idSede } } }").execute()
+   .path("almacenes.pagina").entity(Integer.class).isEqualTo(1);
+  verify(service).listarAlmacenes(1,2);
+ }
+ @Test void errorControladoEnPaginacionDeAlmacenes() {
+  when(service.listarAlmacenes(0,101)).thenThrow(new ValidacionException("size debe ser <= 100"));
+  graphql.document("{ almacenes(size:101) { pagina } }").execute().errors()
+   .satisfy(errors->assertEquals(org.springframework.graphql.execution.ErrorType.BAD_REQUEST,errors.getFirst().getErrorType()));
+ }
  @Autowired GraphQlTester graphql;
  @MockitoBean InventarioService service;
  @Test void queryPaginadaConDefaults() {

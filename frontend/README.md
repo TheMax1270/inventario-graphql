@@ -26,9 +26,9 @@ Opcional: `GRAPHQL_ENDPOINT` permite configurar la dirección del backend para e
 
 ## Uso
 
-1. Consultar inventario con un ID de sede válido. No se cargan datos ficticios ni se ejecutan consultas automáticas al abrir.
+1. Al abrir se consulta el catálogo real de sedes. Seleccionar una opción identificada por ID y nombre consulta su inventario. También se conserva la consulta directa por ID.
 2. Seleccionar tamaño de página y navegar con Anterior/Siguiente. Los totales proceden del backend; la UI presenta páginas desde 1 y envía índices desde 0.
-3. Completar producto, sede y cantidad inicial. Una sede existente requiere nombre y dirección coherentes con los registrados.
+3. En registro, elegir **Seleccionar sede existente** para autocompletar ID, nombre y dirección en campos de solo lectura, o **Registrar sede nueva** para habilitar esos campos. Completar producto y cantidad inicial.
 4. Pulsar **Registrar producto** envía una mutation real. Después de éxito se consulta la primera página de esa sede y se muestra la confirmación. La aplicación no reintenta mutations automáticamente.
 
 El precio se envía como cadena decimal exacta, sin conversión a coma flotante. Admite coma o punto como separador, hasta dos decimales y 17 enteros. IDs se conservan como cadenas para evitar pérdida de precisión. Cantidad admite enteros no negativos de 32 bits.
@@ -38,8 +38,8 @@ Los errores GraphQL se muestran incluso cuando HTTP responde 200. Un corte de co
 ## Validar sin mutations
 
 ```powershell
-npm run check
-npm test
+npm.cmd run check
+npm.cmd test
 ```
 
 `check` comprueba sintaxis. `test` verifica validaciones y precisión, sin llamadas HTTP, respuestas exitosas simuladas ni mutations. La validación de lectura del proxy puede hacerse con una query existente:
@@ -49,10 +49,14 @@ $body = @{ query = '{ __typename }' } | ConvertTo-Json
 Invoke-RestMethod http://localhost:4173/graphql -Method Post -ContentType 'application/json' -Body $body
 ```
 
-Operaciones reutilizadas del esquema real: `inventarioPorSede` y `registrarProductoInventario`, definidas en `public/lib.js`. La mutation se implementó pero no se ejecutó durante el desarrollo. Su recorrido de escritura queda para la prueba manual autorizada del usuario.
+Operaciones del esquema real: `inventarioPorSede`, `registrarProductoInventario` y la query adicional `almacenes(page, size)`, definidas en `public/lib.js`. Los contratos previos permanecen intactos. El catálogo carga hasta 100 sedes por solicitud; **Cargar más sedes** permite continuar sin truncar la selección a la primera página. **Actualizar sedes** consulta de nuevo MySQL. Después de un registro exitoso se actualizan listado e inventario y la sede queda disponible para reutilizarla.
 
 ## Resultado de validación
 
-Sintaxis correcta y 10 pruebas automatizadas aprobadas. Se comprobaron recursos HTTP, introspección de las operaciones existentes, dos páginas reales sin IDs repetidos y un error GraphQL real a través del proxy. Resumen en `validation-readonly.json`. No se ejecutaron mutations. La revisión visual en navegador no pudo completarse porque el acceso de navegador de la sesión no estaba disponible.
+Sintaxis correcta y 15 pruebas automatizadas aprobadas, incluyendo autocompletado, modos de registro, catálogo y prevención de regresiones UTF-8. `validation-readonly.json` conserva la validación anterior de solo lectura. En el Prompt 09 se probaron mediante proxy y helpers reales diez comprobaciones, incluyendo mutations en sede nueva y existente; datos identificados `E4_P09`. Resultados locales en `../.validation/prompt09/frontend-live.json`. No se eliminaron registros anteriores. La revisión visual en navegador no pudo completarse porque el acceso de navegador de la sesión no estaba disponible.
 
 Para repetir solo la validación de lectura, con el frontend iniciado: `node scripts/validate-readonly.mjs`. Opcional: `VALIDATION_SITE_ID` selecciona otra sede; usa por defecto la sede previamente registrada `8195786704`. No genera datos ni exige un total fijo.
+
+`node scripts/validate-sites.mjs` repite las pruebas reales de sedes y **crea dos registros de inventario y una sede de prueba**, que conserva. Ejecutarlo solo cuando se quiera repetir esa validación. No forma parte de `npm.cmd test`.
+
+Para ver los selectores actualizados, abrir http://localhost:4173 y recargar con Ctrl+F5. Si el frontend no está iniciado, ejecutar `npm.cmd start`. No es necesario reconstruir una imagen Docker para el frontend.

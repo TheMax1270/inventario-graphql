@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "result": "BUILD SUCCESS",
+    "tests": 41,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "independent": 37,
+    "external": 4
+  },
+  "frontend": {
+    "syntax": "OK",
+    "tests_passed": 15,
+    "live_proxy_checks_passed": 10,
+    "browser_visual_review": "Unavailable: browser access host is unavailable"
+  },
+  "contracts": "Existing inventory query and registration mutation unchanged; almacenes query added",
+  "deployment": "Only app rebuilt/recreated; mysql, redis, prometheus and grafana container IDs/start times unchanged. Frontend started only when 4173 was not listening.",
+  "credentials": "Existing .env retained without changes",
+  "data": "Existing sites preserved; E4_P09 validation site and two inventory records retained",
+  "evidence_directory": ".validation/prompt09 (ignored by Git)"
+}

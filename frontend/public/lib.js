@@ -58,3 +58,36 @@ export async function graphql(query, variables, signal) {
   if (!response.ok || !payload.data) throw new Error('No se pudo completar la operación. Compruebe la disponibilidad del servicio.');
   return payload.data;
 }
+
+
+export const SITES_QUERY = `query Almacenes($page: Int!, $size: Int!) {
+  almacenes(page: $page, size: $size) {
+    contenido { idSede nombre direccion }
+    pagina tamanio totalElementos totalPaginas
+  }
+}`;
+
+export function mergeSites(current, incoming) {
+  const sites = new Map(current.map(site => [String(site.idSede), site]));
+  for (const site of incoming) sites.set(String(site.idSede), site);
+  return [...sites.values()].sort((a, b) => BigInt(a.idSede) < BigInt(b.idSede) ? -1 : BigInt(a.idSede) > BigInt(b.idSede) ? 1 : 0);
+}
+
+export function selectedSite(sites, id) {
+  const normalized = sede(id);
+  const site = sites.find(item => String(item.idSede) === normalized);
+  if (!site) throw new Error('Selecciona una sede existente del listado.');
+  return { idSede: String(site.idSede), nombre: site.nombre, direccion: site.direccion };
+}
+
+export function warehouseValues(values, mode, sites, selectedId) {
+  if (mode === 'new') return values;
+  const site = selectedSite(sites, selectedId);
+  return { ...values, idSede: site.idSede, nombreAlmacen: site.nombre, direccion: site.direccion };
+}
+
+export function inventoryPageLabel(page) {
+  return page.totalPaginas
+    ? `Página ${page.pagina + 1} de ${page.totalPaginas} · ${page.contenido.length} registros visibles`
+    : 'Sin páginas disponibles';
+}

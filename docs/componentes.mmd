@@ -1,0 +1,13 @@
+flowchart LR
+    Cliente[GraphiQL / cliente HTTP] -->|POST /graphql| Controller[InventarioController]
+    Controller --> Servicio[InventarioService: validacion y registro transaccional]
+    Servicio --> Consulta[InventarioConsultaService: lectura paginada cacheable]
+    Servicio --> Repositorios[Repositorios Spring Data JPA]
+    Consulta --> Repositorios
+    Repositorios -->|Hibernate / JDBC| MySQL[(MySQL 8.4)]
+    Consulta <-->|DTO Serializable / TTL 5 minutos| Redis[(Redis 7.4)]
+    Servicio -->|evento despues del commit| Invalidador[InventarioCacheInvalidator]
+    Invalidador -->|invalidacion global inventario| Redis
+    Actuator[Actuator / Micrometer] -->|JVM HTTP Hikari cache| Prometheus[Prometheus 3.2.1]
+    Actuator -. instrumenta .-> Servicio
+    Prometheus --> Grafana[Grafana 11.6.0: fuente y dashboard aprovisionados]

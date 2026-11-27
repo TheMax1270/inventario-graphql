@@ -1,0 +1,13 @@
+{
+  "name": "inventarios-equipo4-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interfaz local para el servicio GraphQL de inventarios",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check public/lib.js",
+    "test": "node --test"
+  }
+}

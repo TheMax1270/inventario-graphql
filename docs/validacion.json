@@ -1,0 +1,58 @@
+{
+  "command": "mvn -B -ntp -Pintegration clean verify (contenedor Maven aislado)",
+  "exit_code": 0,
+  "result": "BUILD SUCCESS",
+  "tests": 33,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    {
+      "name": "com.example.graphqltemplate.CacheTransactionTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "suite": "surefire-reports"
+    },
+    {
+      "name": "com.example.graphqltemplate.InfrastructureTest",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "suite": "surefire-reports"
+    },
+    {
+      "name": "com.example.graphqltemplate.InventarioGraphqlTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "suite": "surefire-reports"
+    },
+    {
+      "name": "com.example.graphqltemplate.InventarioServiceTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "suite": "surefire-reports"
+    },
+    {
+      "name": "com.example.graphqltemplate.InventarioExternalIT",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "suite": "failsafe-reports"
+    }
+  ],
+  "external_tests_pending": 0,
+  "docker_commands_executed": true,
+  "yaml_syntax": "docker compose config --quiet exit 0",
+  "limitations": [
+    "Capturas definitivas a realizar manualmente; ver CAPTURAS.txt"
+  ],
+  "integration_summary": "../EVIDENCIAS/equipo4-despliegue/compilacion-pruebas/test-summary.json"
+}

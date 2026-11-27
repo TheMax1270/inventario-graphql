@@ -1,0 +1,18 @@
+mutation Registrar($input: RegistroInventarioInput!) {
+  registrarProductoInventario(input: $input) {
+    id cantidad
+    producto { id nombre descripcion precioUnitario categoria }
+    almacen { idSede nombre direccion }
+  }
+}
+
+query Inventario($idSede: ID!, $page: Int = 0, $size: Int = 10) {
+  inventarioPorSede(idSede: $idSede, page: $page, size: $size) {
+    contenido {
+      id cantidad
+      producto { id nombre descripcion precioUnitario categoria }
+      almacen { idSede nombre direccion }
+    }
+    pagina tamanio totalElementos totalPaginas
+  }
+}

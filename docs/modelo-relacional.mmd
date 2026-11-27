@@ -1,0 +1,21 @@
+erDiagram
+    ALMACEN ||--o{ INVENTARIO : contiene
+    PRODUCTO ||--o{ INVENTARIO : registra
+    ALMACEN {
+        BIGINT id_sede PK "entrada, no autogenerado"
+        VARCHAR nombre
+        VARCHAR direccion
+    }
+    PRODUCTO {
+        BIGINT id PK "autogenerado"
+        VARCHAR nombre
+        VARCHAR descripcion
+        DECIMAL precio_unitario "19,2"
+        VARCHAR categoria
+    }
+    INVENTARIO {
+        BIGINT id PK "autogenerado"
+        BIGINT producto_id FK "UNIQUE junto con almacen_id_sede"
+        BIGINT almacen_id_sede FK
+        INT cantidad
+    }

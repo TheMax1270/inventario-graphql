@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "check": "Recurso /",
+      "result": "OK",
+      "status": 200
+    },
+    {
+      "check": "Recurso /styles.css",
+      "result": "OK",
+      "status": 200
+    },
+    {
+      "check": "Recurso /app.js",
+      "result": "OK",
+      "status": 200
+    },
+    {
+      "check": "Recurso /lib.js",
+      "result": "OK",
+      "status": 200
+    },
+    {
+      "check": "IntrospecciÃ³n de inventarioPorSede (solo lectura)",
+      "result": "OK"
+    },
+    {
+      "check": "IntrospecciÃ³n de registrarProductoInventario (solo lectura)",
+      "result": "OK"
+    },
+    {
+      "check": "Consulta real pÃ¡gina 0, tamaÃ±o 1",
+      "result": "OK",
+      "rows": 1,
+      "total": "4"
+    },
+    {
+      "check": "Consulta real pÃ¡gina 1, tamaÃ±o 1",
+      "result": "OK",
+      "rows": 1,
+      "total": "4"
+    },
+    {
+      "check": "PÃ¡ginas sin registros repetidos",
+      "result": "OK"
+    },
+    {
+      "check": "Error GraphQL real con HTTP 200",
+      "result": "OK",
+      "status": 200
+    }
+  ],
+  "mutationsExecuted": 0,
+  "browserReview": "Unavailable: browser access host is unavailable",
+  "unitTests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "syntaxCheck": "OK",
+  "writeFlow": "Implemented, not executed per user restriction"
+}

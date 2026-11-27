@@ -1,0 +1,12 @@
+scalar BigDecimal
+scalar Long
+
+type Producto { id: ID!, nombre: String!, descripcion: String!, precioUnitario: BigDecimal!, categoria: String! }
+type Almacen { idSede: ID!, nombre: String!, direccion: String! }
+type Inventario { id: ID!, producto: Producto!, almacen: Almacen!, cantidad: Int! }
+type InventarioPagina { contenido: [Inventario!]!, pagina: Int!, tamanio: Int!, totalElementos: Long!, totalPaginas: Int! }
+input ProductoInput { nombre: String!, descripcion: String!, precioUnitario: BigDecimal!, categoria: String! }
+input AlmacenInput { idSede: ID!, nombre: String!, direccion: String! }
+input RegistroInventarioInput { producto: ProductoInput!, almacen: AlmacenInput!, cantidadInicial: Int! }
+type Query { inventarioPorSede(idSede: ID!, page: Int = 0, size: Int = 10): InventarioPagina! }
+type Mutation { registrarProductoInventario(input: RegistroInventarioInput!): Inventario! }

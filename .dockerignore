@@ -1,0 +1,11 @@
+target/
+.git/
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+.m2/
+
+__pycache__/
+*.pyc

@@ -1,0 +1,7 @@
+{
+  "input": {
+    "producto": {"nombre": "Cuaderno", "descripcion": "Cuaderno de 100 hojas", "precioUnitario": "12.50", "categoria": "Papeleria"},
+    "almacen": {"idSede": "1", "nombre": "Sede Centro", "direccion": "Calle 10 # 20-30"},
+    "cantidadInicial": 25
+  }
+}

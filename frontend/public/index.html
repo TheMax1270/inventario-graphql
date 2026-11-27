@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sistema de Gestión de Inventarios — Equipo 4</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-name">Gestión de Inventarios</span><span class="team">Equipo 4</span></div>
+    <nav aria-label="Navegación principal"><a href="#inventario">Inventario</a><a href="#registro">Registrar producto</a></nav>
+  </header>
+  <main class="workspace">
+    <div class="page-heading"><p class="eyebrow">Arquitectura de Software</p><h1>Sistema de Gestión de Inventarios</h1><p>Registra productos y consulta las existencias de cada sede en un solo lugar.</p></div>
+    <div class="layout">
+      <section id="inventario" class="inventory panel" aria-labelledby="inventory-title">
+        <div class="panel-heading"><div><h2 id="inventory-title">Inventario por sede</h2><p>Consulta los productos disponibles en un almacén.</p></div></div>
+        <form id="search-form" class="search-form">
+          <div class="field"><label for="search-id">ID de sede</label><input id="search-id" name="idSede" type="text" inputmode="numeric" placeholder="Ingresa el ID de la sede" required autocomplete="off" aria-describedby="search-help"></div>
+          <div class="field page-size"><label for="page-size">Por página</label><select id="page-size"><option value="5">5 registros</option><option value="10" selected>10 registros</option><option value="20">20 registros</option><option value="50">50 registros</option><option value="100">100 registros</option></select></div>
+          <button id="search-button" type="submit" class="button primary">Consultar inventario</button>
+        </form>
+        <p id="search-help" class="helper">Utiliza el identificador numérico de la sede que deseas consultar.</p>
+        <div id="search-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+        <div id="warehouse" class="warehouse" hidden></div>
+        <div class="summary" aria-live="polite"><div><span class="summary-label">Registros totales</span><strong id="total-records" >—</strong></div><div><span class="summary-label">Páginas totales</span><strong id="total-pages" >—</strong></div><div><span class="summary-label">Sede consultada</span><strong id="current-site" >—</strong></div></div>
+        <div id="table-region" aria-busy="false">
+          <div class="table-wrap"><table><caption class="sr-only">Productos y cantidades del inventario de la sede consultada</caption><thead><tr><th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col" class="numeric">Precio unitario</th><th scope="col" class="numeric">Stock</th></tr></thead><tbody id="inventory-body"></tbody></table></div>
+          <div id="empty-state" class="empty-state"><h3>Consulta tu inventario</h3><p>Ingresa un ID de sede para ver sus productos, cantidades y disponibilidad.</p></div>
+        </div>
+        <div class="pagination"><span id="page-label" aria-live="polite">Sin consulta realizada</span><div class="pagination-actions"><button id="previous" class="button secondary" type="button" disabled>Anterior</button><button id="next" class="button secondary" type="button" disabled>Siguiente</button></div></div>
+      </section>
+      <section id="registro" class="registration panel" aria-labelledby="register-title">
+        <div class="panel-heading"><div><h2 id="register-title">Registrar producto</h2><p>Agrega un producto y su cantidad inicial a una sede.</p></div></div>
+        <form id="register-form">
+          <p class="required-note">Todos los campos son obligatorios.</p>
+          <fieldset><legend>Datos del producto</legend>
+            <div class="field"><label for="product-name">Nombre</label><input id="product-name" name="nombre" required maxlength="255" autocomplete="off"></div>
+            <div class="field"><label for="description">Descripción</label><textarea id="description" name="descripcion" required maxlength="2000" rows="2"></textarea></div>
+            <div class="field-row"><div class="field"><label for="price">Precio unitario</label><input id="price" name="precioUnitario" type="text" inputmode="decimal" placeholder="0.00" required aria-describedby="price-help"></div><div class="field"><label for="category">Categoría</label><input id="category" name="categoria" required maxlength="255" autocomplete="off"></div></div>
+            <p id="price-help" class="helper">Valor no negativo, con hasta dos decimales.</p>
+          </fieldset>
+          <fieldset><legend>Datos del almacén</legend>
+            <div class="field-row"><div class="field"><label for="warehouse-id">ID de sede</label><input id="warehouse-id" name="idSede" type="text" inputmode="numeric" required autocomplete="off"></div><div class="field"><label for="warehouse-name">Nombre de la sede</label><input id="warehouse-name" name="nombreAlmacen" required maxlength="255" autocomplete="off"></div></div>
+            <div class="field"><label for="address">Dirección</label><input id="address" name="direccion" required maxlength="255" autocomplete="off"></div>
+            <p class="helper">Si la sede ya existe, su nombre y dirección deben coincidir.</p>
+          </fieldset>
+          <fieldset><legend>Existencias</legend><div class="field"><label for="quantity">Cantidad inicial</label><input id="quantity" name="cantidadInicial" type="number" min="0" max="2147483647" step="1" required placeholder="0"></div></fieldset>
+          <div id="register-feedback" class="notice" role="status" aria-live="polite" hidden></div>
+          <button id="register-button" class="button primary full-width" type="submit">Registrar producto</button>
+        </form>
+      </section>
+    </div>
+    <footer>Sistema de Gestión de Inventarios <span>Equipo 4 · Arquitectura de Software</span></footer>
+  </main>
+</body>
+</html>

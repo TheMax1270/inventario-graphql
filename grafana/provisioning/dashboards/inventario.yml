@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: Inventario
+    orgId: 1
+    folder: Equipo 4
+    type: file
+    disableDeletion: false
+    options:
+      path: /var/lib/grafana/dashboards
